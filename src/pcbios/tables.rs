@@ -712,7 +712,7 @@ pub fn smbios_structures(platform: &Platform) -> (Vec<u8>, u16, u16) {
     let mut bios = Structure::new(0, handle);
     let vendor = bios.string("rsemu");
     let version = bios.string("1.0");
-    let date = bios.string(core::str::from_utf8(super::BIOS_DATE).unwrap_or("01/01/26"));
+    let date = bios.string(::core::str::from_utf8(super::BIOS_DATE).unwrap_or("01/01/26"));
     bios.field().u8(vendor).u8(version);
     // The starting address segment, and the ROM size as `(n / 64K) - 1`.
     bios.field().u16(super::SEGMENT).u8(date).u8(0);
@@ -800,7 +800,7 @@ fn family(signature: u32) -> u8 {
 
 /// The machine's name, out of the MP product identification's blank padding.
 fn product_name(platform: &Platform) -> &str {
-    let text = core::str::from_utf8(&platform.product_id).unwrap_or("rsemu");
+    let text = ::core::str::from_utf8(&platform.product_id).unwrap_or("rsemu");
     text.trim_end()
 }
 

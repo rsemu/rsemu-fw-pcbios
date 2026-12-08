@@ -5,8 +5,8 @@
 //!
 //! ```no_run
 //! # #[cfg(all(feature = "machine-pc-at", feature = "std"))] {
-//! let mut options = rsemu::machine::BuildOptions::new();
-//! options.realize.media.insert("bios", rsemu::fw::pcbios::image());
+//! let mut options = rsemu_core::machine::BuildOptions::new();
+//! options.realize.media.insert("bios", rsemu_fw_pcbios::pcbios::image());
 //! # }
 //! ```
 //!
@@ -816,9 +816,9 @@ pub fn image_for(platform: &Platform) -> Vec<u8> {
 ///
 /// # Errors
 ///
-/// [`crate::Error::Config`] if `text` is not a machine description, or
+/// [`crate::core::Error::Config`] if `text` is not a machine description, or
 /// describes a board with no processor or no local APIC — see
 /// [`Platform::from_machine`].
-pub fn image_for_machine(file: &str, text: &str) -> crate::Result<Vec<u8>> {
+pub fn image_for_machine(file: &str, text: &str) -> crate::core::Result<Vec<u8>> {
     Ok(image_for(&Platform::from_machine(file, text)?))
 }

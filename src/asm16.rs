@@ -394,7 +394,7 @@ impl Asm {
     #[must_use]
     pub fn finish(mut self) -> Vec<u8> {
         assert!(!self.overflow, "the image overflowed its socket");
-        for f in core::mem::take(&mut self.fixups) {
+        for f in ::core::mem::take(&mut self.fixups) {
             let target = self.labels[f.label.0]
                 .unwrap_or_else(|| panic!("label {} referenced but never bound", f.label.0));
             let value = match f.kind {

@@ -56,10 +56,10 @@ fn offset_of(address: u32) -> usize {
 /// the families are crates (`docs/split/design.md` §10.2). After the split the
 /// file is a test fixture of this crate, and the tests here are what notice
 /// it drifting from the board.
-pub(super) const PC_AT: &str = include_str!("../../../machines/pc-at.machine");
+pub(super) const PC_AT: &str = include_str!("../../machines/pc-at.machine");
 
 /// The shipped `machines/pc-at-smp.machine`, for the same reason.
-pub(super) const PC_AT_SMP: &str = include_str!("../../../machines/pc-at-smp.machine");
+pub(super) const PC_AT_SMP: &str = include_str!("../../machines/pc-at-smp.machine");
 
 /// `machines/pc-at.machine` with a second processor, exactly as
 /// `tests/kvm_pc_at_smp.rs` patches it.
