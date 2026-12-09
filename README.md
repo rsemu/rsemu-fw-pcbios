@@ -1,5 +1,10 @@
 # rsemu-fw-pcbios
 
+[![CI](https://github.com/rsemu/rsemu-fw-pcbios/actions/workflows/ci.yml/badge.svg)](https://github.com/rsemu/rsemu-fw-pcbios/actions/workflows/ci.yml)
+[![crates.io](https://img.shields.io/crates/v/rsemu-fw-pcbios.svg)](https://crates.io/crates/rsemu-fw-pcbios)
+[![docs.rs](https://img.shields.io/docsrs/rsemu-fw-pcbios)](https://docs.rs/rsemu-fw-pcbios)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 A PC BIOS generated in Rust for the rsemu emulator's PC machines.
 
 Part of [rsemu](https://github.com/rsemu/rsemu), a multiplatform emulator in
