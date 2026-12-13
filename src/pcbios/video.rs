@@ -15,7 +15,7 @@ use super::{
     BDA_PAGE_SIZE, BDA_ROWS, BDA_VIDEO_MODE, F_AX, F_BP, F_BX, F_CX, F_DX, F_ES, Labels, ds_bda,
     enter, leave,
 };
-use crate::fw::asm16::{
+use crate::asm16::{
     AH, AL, AX, Alu, Asm, BH, BL, BX, CH, CL, CS, CX, Cc, DH, DI, DL, DS, DX, ES, Mem, SI, Shift,
 };
 

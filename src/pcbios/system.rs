@@ -22,7 +22,7 @@ use super::{
     G_ECX, G_EDX, G_ESI, G_FLAGS, Labels, POST_STACK, clear_cf, ds_bda, enter, leave, load_seg,
     set_cf,
 };
-use crate::fw::asm16::{
+use crate::asm16::{
     AH, AL, AX, Alu, Asm, BH, BL, BP, BX, CS, CX, Cc, DI, DL, DS, DX, ES, Mem, SI, SP, SS, Shift,
 };
 
@@ -479,7 +479,7 @@ pub(super) fn emit(a: &mut Asm, l: &Labels) {
     a.push(DX);
     a.movi(AX, 0x0201);
     a.movi(CX, 0x0001);
-    a.movi8(crate::fw::asm16::DH, 0x00);
+    a.movi8(crate::asm16::DH, 0x00);
     a.movi(BX, 0x7c00);
     a.int(0x13);
     a.pop(DX);

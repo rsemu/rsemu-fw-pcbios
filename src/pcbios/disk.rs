@@ -40,7 +40,7 @@ use super::{
     EBDA_HD_SECTORS, EBDA_LBA_HIGH, EBDA_LBA_LOW, F_AX, F_BX, F_CX, F_DS, F_DX, F_ES, F_SI, Labels,
     clear_cf, ds_ebda, enter, leave, set_cf,
 };
-use crate::fw::asm16::{
+use crate::asm16::{
     AH, AL, AX, Alu, Asm, BH, BL, BX, CH, CL, CS, CX, Cc, DH, DI, DL, DS, DX, ES, Mem, SI, Shift,
 };
 

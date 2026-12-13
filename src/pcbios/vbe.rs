@@ -52,7 +52,7 @@
 use alloc::vec::Vec;
 
 use super::{F_AX, F_BX, F_CX, F_DX, F_ES, Labels};
-use crate::fw::asm16::{
+use crate::asm16::{
     AH, AL, AX, Alu, Asm, BH, BL, BX, CL, CS, CX, Cc, DI, DS, DX, ES, Label, Mem, SI,
 };
 
@@ -1022,7 +1022,7 @@ pub(super) fn emit(a: &mut Asm, l: &Labels, v: &Vbe) {
     a.call(v.ext_read);
     a.movi8(AH, 0);
     // 256 KiB units to 64 KiB units.
-    a.shift(crate::fw::asm16::Shift::SHL, AX, 2);
+    a.shift(crate::asm16::Shift::SHL, AX, 2);
     a.movto(Mem::bx(VI_TOTAL_MEMORY).seg(ES), AX);
     a.jmp(vbe_done);
 

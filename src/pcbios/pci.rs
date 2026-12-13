@@ -51,7 +51,7 @@
 //!   describing a device the board does not have.
 //! * **The 32-bit BIOS32 service directory** (`_32_`, *PCI BIOS* §4.1), which
 //!   is how a protected-mode caller reaches the same functions. It is 32-bit
-//!   code, and [`crate::fw::asm16`] emits 16-bit code; a real-mode BIOS that
+//!   code, and [`crate::asm16`] emits 16-bit code; a real-mode BIOS that
 //!   published a 32-bit entry point it could not assemble would be worse than
 //!   one that publishes none, because the structure is found by a search and a
 //!   caller that finds it calls it.
@@ -72,7 +72,7 @@ use super::{
     EBDA_PCI_STEP, EBDA_SEGMENT, FLAG_CF, G_EAX, G_EBX, G_ECX, G_EDI, G_EDX, G_ESI, G_FLAGS,
     Labels, load_seg,
 };
-use crate::fw::asm16::{
+use crate::asm16::{
     AH, AL, AX, Alu, Asm, BH, BL, BP, BX, Cc, DI, DL, DS, DX, ES, Label, Mem, SP, Shift,
 };
 

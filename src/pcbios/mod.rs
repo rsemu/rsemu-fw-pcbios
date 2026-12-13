@@ -31,7 +31,7 @@
 //! * **T13/1410D (ATA/ATAPI-6)** for `IDENTIFY DEVICE`, `READ SECTOR(S)` and
 //!   the command-block register file.
 //! * The **Intel SDM** Volume 2 for every instruction encoding, through
-//!   [`crate::fw::asm16`].
+//!   [`crate::asm16`].
 //! * The **PCI Firmware Specification** 3.0 §5.2.2 for the option-ROM header
 //!   and how an expansion ROM is entered.
 //!
@@ -126,7 +126,7 @@
 
 use alloc::vec::Vec;
 
-use crate::fw::asm16::{AX, Asm, DS, Label, Mem, R16, SP, Sreg};
+use crate::asm16::{AX, Asm, DS, Label, Mem, R16, SP, Sreg};
 
 mod cdrom;
 mod disk;
@@ -654,27 +654,27 @@ pub(crate) fn enter(a: &mut Asm) {
     a.sti();
     a.cld();
     a.pushs(DS);
-    a.pushs(crate::fw::asm16::ES);
+    a.pushs(crate::asm16::ES);
     a.pushad();
-    a.mov(crate::fw::asm16::BP, SP);
+    a.mov(crate::asm16::BP, SP);
 }
 
 /// A service handler's epilogue.
 pub(crate) fn leave(a: &mut Asm) {
     a.popad();
-    a.pops(crate::fw::asm16::ES);
+    a.pops(crate::asm16::ES);
     a.pops(DS);
     a.iret();
 }
 
 /// Set the carry flag the caller will be resumed with.
 pub(crate) fn set_cf(a: &mut Asm) {
-    a.alui(crate::fw::asm16::Alu::OR, Mem::bp(F_FLAGS), FLAG_CF);
+    a.alui(crate::asm16::Alu::OR, Mem::bp(F_FLAGS), FLAG_CF);
 }
 
 /// Clear the carry flag the caller will be resumed with.
 pub(crate) fn clear_cf(a: &mut Asm) {
-    a.alui(crate::fw::asm16::Alu::AND, Mem::bp(F_FLAGS), !FLAG_CF);
+    a.alui(crate::asm16::Alu::AND, Mem::bp(F_FLAGS), !FLAG_CF);
 }
 
 /// `mov <sreg>, imm16`, which the instruction set has no encoding for: a
@@ -809,16 +809,16 @@ pub fn image_for(platform: &Platform) -> Vec<u8> {
 ///
 /// The text is resolved with the description's *own* parameter defaults, which
 /// is the only thing a media slot can do — the image has to exist before
-/// [`crate::machine::build`] is called, so there is no resolved machine to take
+/// [`rsemu_core::machine::build`] is called, so there is no resolved machine to take
 /// overrides from. A board whose processor count came from a `param` a caller
 /// overrides should resolve it itself and go through
 /// [`Platform::from_resolved`], which is public for exactly that.
 ///
 /// # Errors
 ///
-/// [`crate::core::Error::Config`] if `text` is not a machine description, or
+/// [`rsemu_core::Error::Config`] if `text` is not a machine description, or
 /// describes a board with no processor or no local APIC — see
 /// [`Platform::from_machine`].
-pub fn image_for_machine(file: &str, text: &str) -> crate::core::Result<Vec<u8>> {
+pub fn image_for_machine(file: &str, text: &str) -> rsemu_core::Result<Vec<u8>> {
     Ok(image_for(&Platform::from_machine(file, text)?))
 }

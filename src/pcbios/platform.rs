@@ -15,7 +15,7 @@
 //! device's base address by asking the address space where its region landed.
 //! **That route is closed to a firmware**, and the reason is ordering rather
 //! than taste: a ROM image is a *medium*, bound into `BuildOptions` before
-//! [`crate::machine::build`] is called, so at the moment the image is assembled
+//! [`rsemu_core::machine::build`] is called, so at the moment the image is assembled
 //! there is no realized machine to survey — the machine is waiting for the
 //! image. What does exist is the machine *description*, which is where the
 //! addresses, the APIC IDs and the wires were written in the first place.
@@ -69,9 +69,9 @@ use alloc::format;
 use alloc::string::String;
 use alloc::vec::Vec;
 
-use crate::core::{Error, Result};
-use crate::machine::resolver::{ClockParent, MapTarget, Object, ObjectId, Resolved};
-use crate::machine::{ResolveOptions, resolve_file};
+use rsemu_core::machine::resolver::{ClockParent, MapTarget, Object, ObjectId, Resolved};
+use rsemu_core::machine::{ResolveOptions, resolve_file};
+use rsemu_core::{Error, Result};
 
 // ---------------------------------------------------------------------------
 // the class names this reads a board through
@@ -79,7 +79,7 @@ use crate::machine::{ResolveOptions, resolve_file};
 
 /// The processor class a PC board declares.
 ///
-/// A string rather than `crate::cpu::x86::CLASS_NAME`, because `fw-pcbios` does
+/// A string rather than `rsemu_cpu_x86::CLASS_NAME`, because `fw-pcbios` does
 /// not imply `cpu-x86`: the ROM is a `Vec<u8>` and assembling it needs no core.
 const CPU_CLASS: &str = "cpu.x86";
 /// The local APIC's class.
@@ -407,7 +407,7 @@ impl<'a> Survey<'a> {
                     let bsp = object
                         .props
                         .get("bsp")
-                        .and_then(crate::core::props::Value::as_bool)
+                        .and_then(rsemu_core::props::Value::as_bool)
                         .unwrap_or(id == 0);
                     (u8::try_from(id).unwrap_or(u8::MAX), bsp)
                 }

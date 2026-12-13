@@ -77,7 +77,7 @@ use super::{
     EBDA_CD_SPT, EBDA_CD_TRIES, EBDA_CD_VLBA, EBDA_HD_FLAGS, EL_TORITO_BUFFER, EMULATED_SECTOR,
     F_AX, F_BX, F_CX, F_DS, F_DX, F_ES, F_SI, Labels, SEGMENT, clear_cf, ds_ebda, load_seg,
 };
-use crate::fw::asm16::{
+use crate::asm16::{
     AH, AL, AX, Alu, Asm, BH, BL, BX, CH, CL, CX, Cc, DH, DI, DL, DS, DX, ES, Mem, SI, Shift,
 };
 

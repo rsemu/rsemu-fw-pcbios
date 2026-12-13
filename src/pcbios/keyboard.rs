@@ -38,7 +38,7 @@ use super::{
     BDA_KBBUF_END, BDA_KBBUF_START, BDA_KBFLAG, BDA_KBHEAD, BDA_KBTAIL, EBDA_KB_PREFIX,
     EBDA_SEGMENT, F_AX, F_FLAGS, FLAG_ZF, Labels, ds_bda, enter, leave, load_seg,
 };
-use crate::fw::asm16::{AH, AL, AX, Alu, Asm, BH, BL, BX, CS, Cc, DI, DL, DS, DX, ES, Mem, SI};
+use crate::asm16::{AH, AL, AX, Alu, Asm, BH, BL, BX, CS, Cc, DI, DL, DS, DX, ES, Mem, SI};
 
 /// How many make codes the tables cover: 0x00 through 0x58, which is every key
 /// on the base AT keyboard.

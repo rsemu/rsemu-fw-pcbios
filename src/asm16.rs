@@ -2,7 +2,7 @@
 //!
 //! # Why this exists
 //!
-//! [`crate::fw::pcbios`] is *guest* code: 16-bit real-mode x86 that a PC
+//! [`crate::pcbios`] is *guest* code: 16-bit real-mode x86 that a PC
 //! fetches out of a ROM socket. `ROADMAP.md` §0 forbids a C toolchain in the
 //! tree, and no external assembler may be required either — `cargo build` is
 //! the whole build. Rust cannot target 16-bit x86 (LLVM's `x86_16` support has
@@ -11,7 +11,7 @@
 //! this module rather than compiled: the BIOS is a Rust program that writes
 //! machine code, and `cargo test` is enough to build and run it.
 //!
-//! The alternative designs and why they lost are in [`crate::fw`].
+//! The alternative designs and why they lost are in [the crate documentation](crate).
 //!
 //! # Source
 //!

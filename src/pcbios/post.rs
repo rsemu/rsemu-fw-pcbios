@@ -13,7 +13,7 @@ use super::{
     EBDA_HD_FLAGS, EBDA_HD_HEADS, EBDA_HD_SECTORS, EBDA_KB_PREFIX, EBDA_SEGMENT, EBDA_SIZE,
     IDENTIFY_BUFFER, KBBUF_BYTES, Labels, POST_STACK, SEGMENT, ds_bda,
 };
-use crate::fw::asm16::{
+use crate::asm16::{
     AH, AL, AX, Alu, Asm, BH, BL, BX, CH, CL, CX, Cc, DI, DS, DX, ES, Label, Mem, SI, SP, SS, Shift,
 };
 
@@ -294,7 +294,7 @@ pub(super) fn emit(a: &mut Asm, l: &Labels) {
     // here.
     let back = a.label();
     a.push(BX);
-    a.pushs(crate::fw::asm16::CS);
+    a.pushs(crate::asm16::CS);
     a.pushi_label(back);
     a.push(BX);
     a.pushi(0x0003);
