@@ -34,7 +34,7 @@ exclude = [
 ]
 
 [dependencies]
-rsemu-core = { version = "0.2", default-features = false }
+rsemu-core = { version = "0.2", default-features = false, optional = true }
 
 [features]
 # `std` is a default feature, as in rsemu: `--no-default-features` is the
@@ -60,11 +60,11 @@ default = ["std", "fw-pcbios"]
 # ACPI RSDP/RSDT/XSDT/FADT/MADT/DSDT set, and SMBIOS — generated from the
 # machine description rather than written down, so a board with two processors
 # publishes two. Adds no dependencies and is `no_std + alloc`.
-fw-pcbios = []
+fw-pcbios = ["dep:rsemu-core"]
 
 # Pulls in `std`. Without it the crate is `no_std + alloc`, which CI builds on
 # every commit — the emulation core must never depend on `std` (ROADMAP.md §0).
-std = ["rsemu-core/std"]
+std = ["rsemu-core?/std"]
 
 [lints.rust]
 # Scoped `#[allow(unsafe_code)]` only in the subsystems rsemu's CLAUDE.md lists.

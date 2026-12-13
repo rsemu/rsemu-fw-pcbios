@@ -1,4 +1,7 @@
 //! Firmware rsemu ships: **guest** programs, built by the host build.
+
+// Keep the summary when this component is disabled. The links below need its API.
+#![cfg(feature = "fw-pcbios")]
 //!
 //! Everything else in this crate is the emulator. This module is the one place
 //! where the artefact is a program the *guest* runs — a ROM image, built out of
@@ -77,7 +80,6 @@
 //! expecting `fn int13(...)` in Rust will be disappointed, and no design that
 //! produces a real ROM could have delivered that.
 
-#![cfg(feature = "fw-pcbios")]
 #![cfg_attr(not(feature = "std"), no_std)]
 #![cfg_attr(docsrs, feature(doc_cfg))]
 
